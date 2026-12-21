@@ -14,7 +14,7 @@
     "assetIncluded": false
   },
   "style": {
-    "defaultId": "cinematic-spatial",
+    "defaultId": "auto",
     "registry": "styles/index.json"
   },
   "projectParameters": {

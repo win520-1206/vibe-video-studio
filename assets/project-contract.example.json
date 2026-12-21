@@ -28,7 +28,7 @@
     "cropEndSeconds": null
   },
   "style": {
-    "styleId": "cinematic-spatial",
+    "styleId": "auto",
     "userOverride": null
   },
   "keyEvents": [],
@@ -44,6 +44,7 @@
   "presentation": {
     "mode": "full-dynamic"
   },
+  "assets": {},
   "visualDesign": {
     "policy": "author per subject; no preset scene",
     "concept": null,

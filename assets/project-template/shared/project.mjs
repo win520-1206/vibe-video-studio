@@ -1,3 +1,4 @@
+import {layersFor} from './layers.mjs';
 import {accentAt,impactSettings} from './music.mjs';
 // Shared by Node tools and the browser. Times are absolute episode seconds.
 import {cuesFor,cueWindow,inspectTextPlan,textLayout} from './presentation.mjs';
@@ -33,12 +34,21 @@ export function normalize(raw) {
       if(x.impact){const p=impactSettings(x);need(Object.values(p).every(v=>Number.isFinite(v)&&v>0)&&p.prepareSeconds>p.attackSeconds&&p.settleSeconds>=p.decaySeconds,`${x.id}: invalid impact envelope`)}
       if(x.sound)need(Number.isFinite(x.sound.gainDb)&&x.sound.gainDb<=0&&x.sound.durationSeconds>0,`${x.id}: invalid sound`);
     }
-    const scenes=(e.scenes||[]).map(s=>({...s}));need(scenes.length>0,`${e.id}: no scenes`);
+    const scenes=(e.scenes||[]).map(s=>({layoutMode:raw.style?.styleId,...s}));need(scenes.length>0,`${e.id}: no scenes`);
     let cursor=0;const sceneIds=new Set();const captionIds=new Set();
     for(const s of scenes){
       need(s.id&&!sceneIds.has(s.id),`${e.id}: duplicate/missing scene ID`);sceneIds.add(s.id);
       need(Math.abs(s.start-cursor)<1e-7&&s.end>s.start,`${e.id}/${s.id}: gap, overlap or reversed scene`);cursor=s.end;
       need(['authored','blender'].includes(s.kind),`${s.id}: obsolete scene kind; keep the old project engine or author a new renderer`);
+      if(s.layers){
+        const stack=layersFor(s,raw.assets,v.fps);
+        let covered=0;
+        for(const layer of [...stack].sort((a,b)=>a.from-b.from)){
+          need(layer.from<=covered,s.id+': layer gap');
+          covered=Math.max(covered,layer.to);
+        }
+        need(covered===Math.round((s.end-s.start)*v.fps),s.id+': incomplete layer stack');
+      }
       if(s.kind==='authored'){
         need(!!sceneSpecs[s.renderer],`${s.id}: register subject renderer ${s.renderer}`);
         if(sceneSpecs[s.renderer]?.validate)errors.push(...sceneSpecs[s.renderer].validate(s));
@@ -74,7 +84,7 @@ export function normalize(raw) {
     return {...e,durationSeconds:duration,durationInFrames:frames,scenes,events,audio};
   });
   if(errors.length)throw Error(errors.join('\n'));
-  return {...raw,video:v,episodes,presentation:{mode:'full-dynamic',...raw.presentation},style:{background:'#050b12',warm:'#dfbf83',cool:'#9bc9e3',text:'#f1eee8',fontFamily:'sans-serif',...(raw.style?.tokens||{})},seed:raw.seed??137};
+  return {...raw,assets:raw.assets??(episodes.some(e=>e.scenes.some(s=>s.layers||s.assetIds))?{}:undefined),video:v,episodes,presentation:{mode:'full-dynamic',...raw.presentation},style:{background:'#050b12',warm:'#dfbf83',cool:'#9bc9e3',text:'#f1eee8',fontFamily:'sans-serif',...(raw.style?.tokens||{})},seed:raw.seed??137};
 }
 export function atFrame(project,episode,frame,features){
   const time=frame/project.video.fps;const scene=episode.scenes.find(s=>time>=s.start&&time<s.end);

@@ -1,5 +1,6 @@
 {
-  "defaultStyleId": "cinematic-spatial",
+  "defaultStyleId": "auto",
+  "auto": "Director chooses project tokens and shot language from subject, audience and music.",
   "styles": [
     {
       "id": "cinematic-spatial",

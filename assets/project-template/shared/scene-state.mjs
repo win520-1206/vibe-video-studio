@@ -8,6 +8,11 @@ export function sceneState(ctx,time=ctx.time){
  const state=spec.state(ctx);
  if(!state||!Array.isArray(state.objects)||!Array.isArray(state.protectedRegions))throw Error('Scene state must expose objects and protectedRegions');
  const ids=new Set();for(const o of state.objects){if(!o.id||ids.has(o.id)||!Number.isFinite(o.x)||!Number.isFinite(o.y))throw Error('Invalid or duplicate subject object');ids.add(o.id)}
+ for(const [id,pose] of Object.entries(state.layers??{})){
+   if(!ctx.scene.layers?.some(layer=>layer.id===id))throw Error('Unknown layer pose '+id);
+   if(!pose||Object.values(pose).some(n=>!Number.isFinite(n))||
+      (pose.scale??1)<=0||(pose.opacity??1)<0||(pose.opacity??1)>1)throw Error('Invalid layer pose '+id);
+ }
  return state;
 }
 export function motionProbe(state){return {phase:state.phase,expected:state.expected,subject:state.objects.map(o=>({id:o.id,x:o.worldX??o.x,y:o.worldY??o.y})),metrics:state.metrics??{}}}

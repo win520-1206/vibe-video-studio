@@ -1,4 +1,8 @@
-# Subject-authored video project
+# 自主导演工程
+
+设置 style.styleId 为 auto 时，创作表需写明 composition、motionDesign、assetStrategy、polishReason。运行 npm run plan:shots 和 npm run check:creative。按 docs/visual-design.md 填写本片的设计。新项目用 assets 登记素材，scene.layers 从底向上列出媒体和主题视图，scene.assetIds 声明视图代码直接加载的资源。请将直接或间接引用的所有文件加入清单，打包时只收录清单使用的 public 文件与必要的生成音轨。
+
+## Subject-authored video project
 
 Install locked dependencies with npm ci and requirements.txt. Fill the invocation parameters, approved script, scientific sources and docs/visual-design.md. Normal projects have empty scene registries; author a model/state module and matching view for this subject before rendering.
 

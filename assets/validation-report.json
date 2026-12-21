@@ -1,133 +1,32 @@
 {
-  "date": "2026-11-08",
-  "revision": "package-organization",
-  "nodeBehaviorTests": 33,
+  "date": "2026-12-20",
+  "revision": "2.0-autonomous-direction",
+  "nodeBehaviorTests": 38,
   "pythonAudioTests": 11,
-  "typecheck": "passed",
-  "analysisRegression": [
-    {
-      "fixture": "default-delivery",
-      "mode": "high-resolution",
-      "identical": true
-    },
-    {
-      "fixture": "default-delivery",
-      "mode": "legacy",
-      "identical": true
-    },
-    {
-      "fixture": "repeat-a",
-      "mode": "high-resolution",
-      "identical": true
-    },
-    {
-      "fixture": "repeat-a",
-      "mode": "legacy",
-      "identical": true
-    }
-  ],
+  "typecheck": "passed: three studies and portrait diagnostic",
   "integration": {
-    "changedEventsReuseAnalysis": true,
-    "musicFeaturesUnchanged": true,
-    "eventBindingErrorFrames": 0,
-    "listeningStatus": "not_reviewed",
-    "standaloneAndPreStoryIdentical": [
-      "features.json",
-      "track-analysis.json",
-      "beat-map.json",
-      "section-map.json",
-      "report.md",
-      "review.html",
-      "provenance.json"
-    ],
-    "nonemptyProjectGuard": true,
-    "missingDirectionGuardObserved": true,
-    "newFilmRender": false
-  },
-  "manualReview": {
-    "continuousViewing": "not_rerun_for_structural_refactor",
-    "listening": "not_reviewed",
-    "subjectiveQuality": "not_approved_automatically"
-  },
-  "newFilmRender": false,
-  "blender": "not run; interface unchanged",
-  "oldProductions": "unchanged",
-  "githubPushed": false,
-  "previousStageEvidence": {
-    "notice": "Historical checks below were not rerun in this package refactor.",
-    "report": {
-      "date": "2026-11-08",
-      "revision": "reproducible-music-workflow",
-      "nodeBehaviorTests": 33,
-      "pythonAudioTests": 7,
-      "typecheck": "passed",
-      "highResolutionAnalysis": "approximately 5ms; same attacks at 24/60fps synthetic test",
-      "mainBinding": {
-        "rawAttackSeconds": 5.99,
-        "eventSeconds": 6,
-        "eventFrame": 180,
-        "quantizedErrorFrames": 0,
-        "reviewStatus": "candidate"
-      },
-      "fullDecodedFrames": 360,
-      "sameFramePngIdentical": true,
-      "subjectExtentPeakFrame": 180,
-      "partialAudio": {
-        "range": [
-          150,
-          209
-        ],
-        "expectedTimelineStartSeconds": 5,
-        "bestOffsetSamples": 0,
-        "fittedGain": 0.7064998863626801,
-        "relativeFittedError": 0.0072341527505706315,
-        "passed": true,
-        "listeningStatus": "not_reviewed"
-      },
-      "technicalWarnings": [
-        "main: candidate alignment, listening not confirmed"
+    "studies": "3 x 600 frames 1920x1080 30fps, decoded and packaged locally",
+    "portrait": "540x960 24fps PNG over registered views; pixel verified at frames 40 and 120",
+    "seek": {
+      "audioOffsetSamples": 0,
+      "portraitFrames": [
+        40,
+        120
       ],
-      "manualReview": {
-        "selectedFrames": "reviewed",
-        "continuousViewing": "not_reviewed",
-        "listening": "not_reviewed",
-        "subjectiveImpact": "not_approved_automatically"
-      },
-      "blender": "not used",
-      "oldProductions": "unchanged",
-      "githubPushed": false,
-      "workflowValidation": {
-        "inputs": [
-          "registered default MP3",
-          "different original synthesized WAV"
-        ],
-        "standaloneBeforeStory": true,
-        "selectedRangeToProjectDraft": true,
-        "repeatArtifacts": {
-          "identicalArtifacts": [
-            "track-analysis.json",
-            "features.json",
-            "beat-map.json",
-            "section-map.json",
-            "report.md",
-            "review.html",
-            "provenance.json"
-          ],
-          "sameInputRepeated": true,
-          "defaultTimeAssumption": false
-        },
-        "reviewPage": {
-          "buttons": 16,
-          "sectionRows": 17,
-          "audioDuration": 169.505669,
-          "sourceHashPresent": true,
-          "manualMarkerMapping": "passed",
-          "emptyReviewGuard": "passed",
-          "testActions": "synthetic UI interactions; no actual listening review"
-        },
-        "newFullFilmRender": false,
-        "listening": "not_reviewed"
-      }
+      "seek": [
+        361,
+        0,
+        361
+      ],
+      "samePng": false,
+      "maxChannelDifference": 2,
+      "changedChannels": 117,
+      "affectedPixels": 91
     }
-  }
+  },
+  "manualReview": "Sample frames inspected. Continuous watching and listening pending. Peak bindings are candidates.",
+  "newFilmRender": true,
+  "blender": "not exercised; video overlay and sequence not end-to-end tested",
+  "oldProductions": "untouched",
+  "githubPushed": false
 }

@@ -24,7 +24,7 @@
 - **让文字与画面协作**。完整文案分时呈现，结合叙事短句、对象标签和公式，保留稳定阅读时间。
 - **让作品能够复现**。统一项目配置、帧时间、事件和固定随机种子，支持关键帧、局部渲染与技术检查。
 
-适用于科学可视化、科普短剧，以及融合知识与生活思考的视频。调用时确定主题、受众、希望传达的思考、集数、各集时长、画幅和帧率。默认美术采用深色空间、有限强调色与电影感，可按项目调整。
+适用于科学可视化、科普短剧，以及融合知识与生活思考的视频。调用时确定主题、受众、希望传达的思考、集数、各集时长、画幅和帧率。默认由 AI 自主导演，按题材选择空间、色彩、字体和运动。可以指定深色电影风格 cinematic-spatial 或提供自己的方向。
 
 ## 作品展示
 
@@ -128,6 +128,12 @@ npm run dev
 
 ## 核心功能
 
+**2.0 的视觉工作流** 让主体动作决定镜头和排版。比如表现交通波时，可以先跟拍一辆汽车，再把同一批车的位置记录展开成时空图。镜头在动作难点上先预演，再把制作时间投入最影响理解与情绪的部分。
+
+一个镜头可以组合多层图片、视频、透明序列和代码视图。各层共享主模型与音乐事件，支持独立的出现区间、变换和淡入淡出。新工程按引用收集媒体和模型依赖。三维镜头按需选择 Three.js 或 Blender。[视觉导演与图层接口](references/direction.md)
+
+## 制作流程
+
 ```mermaid
 flowchart LR
     A["叙事与文案"] --> B["主题模型动画"]
@@ -179,7 +185,8 @@ flowchart TB
     Music --> Audio
     Visuals --> Composition["Remotion 编排与合成"]
     Text --> Composition
-    Blender --> Composition
+    Blender --> Visuals
+    External["图片、视频和透明序列"] --> Visuals
     Audio --> Composition
     Composition --> Review["技术验收 · 科学复核 · 审看审听"]
     Review --> Delivery["MP4 · SRT · 工程 · 来源与验证记录"]
@@ -208,6 +215,7 @@ docs/media/               项目封面与作品海报
 | 主题 | 文档 |
 | --- | --- |
 | 需求、调用与迭代 | [工作流](references/workflow.md) · [项目约定](references/project-contract.md) |
+| 自主导演与素材 | [视觉导演与图层接口](references/direction.md) |
 | 主题、文案与情绪 | [主题设计](references/theme-led-design.md) · [融合叙事](references/creative-narrative.md) |
 | 科学镜头与表达边界 | [科学镜头设计](references/scientific-shot-design.md) · [科学核验](references/scientific-integrity.md) |
 | 文字、对象与运动 | [动态文案](references/dynamic-text-and-motion.md) · [动作与声音](references/motion-and-audio.md) |

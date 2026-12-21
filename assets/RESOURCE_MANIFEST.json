@@ -1,5 +1,5 @@
 {
-  "purpose": "Unified knowledge, authored animation and emotional narrative workflow",
+  "purpose": "Autonomous visual direction, music-aware composition and reproducible rendering",
   "defaultMusic": {
     "asset": "music/default-reference.mp3",
     "included": false,
@@ -13,8 +13,8 @@
   "files": [
     {
       "path": "defaults.json",
-      "bytes": 1113,
-      "sha256": "7f3e1e46f65be40d1789c76770f8f6e65e5d8840d619b21649aa91c321e9ec33"
+      "bytes": 1100,
+      "sha256": "9bb6a65ef97392f24d1a632ff986d1973baadd5b06d4fb05dcf94ed5eeb2d723"
     },
     {
       "path": "diagnostics/contract.json",
@@ -43,8 +43,8 @@
     },
     {
       "path": "project-contract.example.json",
-      "bytes": 1215,
-      "sha256": "b1484bc1b4bf9a838c99935bbbcfd750a4a5569645077061e045797bb189d091"
+      "bytes": 1219,
+      "sha256": "89d9467c11f63f97bfaf5a9189ab7f9067f48de27b1120b345127e66e3b458e0"
     },
     {
       "path": "project-template/.gitignore",
@@ -53,8 +53,8 @@
     },
     {
       "path": "project-template/README.md",
-      "bytes": 3429,
-      "sha256": "52467abe976f1984e7502e522da50283f595329b568f476ea057cc63e891cfa5"
+      "bytes": 3956,
+      "sha256": "27b4a2610324cc99c2beaa60b95a7569ddfd154a5526b1b94351c6853694baa6"
     },
     {
       "path": "project-template/blender/build_scene.py",
@@ -63,8 +63,8 @@
     },
     {
       "path": "project-template/docs/visual-design.md",
-      "bytes": 854,
-      "sha256": "f4e946319d07434eca8d9fbd097634b2657985661f428b1352d730ce7d25d447"
+      "bytes": 1105,
+      "sha256": "d61c32544ac129e1bf909824a7212a2ac466bd4be4ea4d93d294f0dc072a1149"
     },
     {
       "path": "project-template/package-lock.json",
@@ -92,19 +92,24 @@
       "sha256": "7c10a8ebeea02ae33dca8fbcfc11b42a18b0e058f36b6d7c1946a1f951898707"
     },
     {
+      "path": "project-template/scripts/assets.mjs",
+      "bytes": 2392,
+      "sha256": "a5d74239a7ac5dc85d02823ceede8b1aadd4cdf9ed667818043a7748ff2e7239"
+    },
+    {
       "path": "project-template/scripts/blender.mjs",
       "bytes": 2527,
       "sha256": "c7a3a8b3b6166d11f9064650f48b3ba359c125ab725f0eba139fdb488fcbd973"
     },
     {
       "path": "project-template/scripts/cli.mjs",
-      "bytes": 7365,
-      "sha256": "a9059cf3985b8de8687ede9f7562321090b935d3d8b84041914618ef29debb3e"
+      "bytes": 8028,
+      "sha256": "42f9f3e7a9044b85e65e9d8fc48996ba97968508cf8002c4cbf9b595e0124ecd"
     },
     {
       "path": "project-template/scripts/common.mjs",
-      "bytes": 4879,
-      "sha256": "6445a8879c8dbd45c0b259230f707833b45200b4322f998bb893eb16ebffd241"
+      "bytes": 5268,
+      "sha256": "4daf6795104651387fe6cc5fd2f4c6766cb10a846faf0322f25ef6f4c80f4f35"
     },
     {
       "path": "project-template/scripts/creative.mjs",
@@ -123,13 +128,18 @@
     },
     {
       "path": "project-template/scripts/validate.mjs",
-      "bytes": 6384,
-      "sha256": "8fd46cbc34e7531708ab136a5d41803e5d163c67d7a4afde9fa4d2a35c5e8964"
+      "bytes": 6615,
+      "sha256": "984ab097c52510eb2f381cab3bbfe0c883196e0ba12a3b3887898faf9d10d90e"
     },
     {
       "path": "project-template/shared/creative.mjs",
-      "bytes": 5378,
-      "sha256": "c9fa3d576e086b20ddd90746494961fa471e7dd3320cf56b2a452bdc5898a573"
+      "bytes": 5845,
+      "sha256": "576c5e92bdbf358515092fabd8a37b6d4a2ddbc0f73143dbafa33e55ce167fa7"
+    },
+    {
+      "path": "project-template/shared/layers.mjs",
+      "bytes": 2380,
+      "sha256": "3d9e60cd7e774740493c6a7c9a74283f1c306097c43e819567cb733b619f393a"
     },
     {
       "path": "project-template/shared/music.mjs",
@@ -138,13 +148,13 @@
     },
     {
       "path": "project-template/shared/presentation.mjs",
-      "bytes": 6567,
-      "sha256": "0d5ffb10624924c0e253794d1967aabebd9ff7015154a631c0a1821b89972169"
+      "bytes": 7499,
+      "sha256": "25144f60462a53cf4219a2badd1c05a238a64150aa0e474caa818ff996ea6f40"
     },
     {
       "path": "project-template/shared/project.mjs",
-      "bytes": 8823,
-      "sha256": "fe9ee87f7050eb24d571d16c39b61591da47d0b26a570e659d205c74c743d4a1"
+      "bytes": 9366,
+      "sha256": "b1797d83b536540181282b6fa6f8b86318cdde69ecd30e57f71489ce5268aea5"
     },
     {
       "path": "project-template/shared/scene-registry.mjs",
@@ -153,13 +163,13 @@
     },
     {
       "path": "project-template/shared/scene-state.mjs",
-      "bytes": 1669,
-      "sha256": "4f2f135f8c0425e52d4f46d5619c849934be99a9e90c3687a56a9ce525aa5766"
+      "bytes": 1997,
+      "sha256": "45410ed873a0b666425d11177901252e3406c181683cbebcb3ed8399b03161ee"
     },
     {
       "path": "project-template/src/Film.tsx",
-      "bytes": 3343,
-      "sha256": "810730cf8a507aa7c353e89d1d96567f4e1a7ae190590fc0fcc2c09ae93d2f41"
+      "bytes": 2684,
+      "sha256": "f6f95c9f7cf42ab4b2df18d6117a2abdbae7d5505359da6470b4faf27e70e598"
     },
     {
       "path": "project-template/src/Root.tsx",
@@ -167,9 +177,14 @@
       "sha256": "50d3320e52f02d11aa63811bd8f73e4e72e3fdb76a8ca96126b2ee16d2fc69a8"
     },
     {
+      "path": "project-template/src/Stage.tsx",
+      "bytes": 1530,
+      "sha256": "ba9b1c454768517177b7278c934948bc8eb8902f2b8b496578197e7e2e9c41aa"
+    },
+    {
       "path": "project-template/src/TextTrack.tsx",
-      "bytes": 1607,
-      "sha256": "94b4186fa94517ecd95655a5ec5173e2f369be1c9087cf54a3799bb0959a320e"
+      "bytes": 2095,
+      "sha256": "0b59cf4161263a9da6ef65b67433b030e446df2fd113693472b34c7c6c869d50"
     },
     {
       "path": "project-template/src/index.ts",
@@ -178,8 +193,8 @@
     },
     {
       "path": "project-template/src/scenes.tsx",
-      "bytes": 187,
-      "sha256": "9952ff32cd2cadf8aec71d398fb95858cb5700a21d921ddd5a3b29278d6e51ab"
+      "bytes": 209,
+      "sha256": "26a8c5a6e356f0cffd9989df52e69317d2c1d62fc075de0bd038790d5164a4c7"
     },
     {
       "path": "project-template/tests/audio_pipeline.py",
@@ -200,6 +215,11 @@
       "path": "project-template/tests/creative.test.mjs",
       "bytes": 4181,
       "sha256": "ce26e9eb6be3513f7aa9de0e94c8e24560d29fb7db0a732254ab230bb768a3da"
+    },
+    {
+      "path": "project-template/tests/layers.test.mjs",
+      "bytes": 2795,
+      "sha256": "7ac8d9f9cdda32a32827e20323600a7a31e5d756d00b704b2e76b8cff3494d09"
     },
     {
       "path": "project-template/tests/music.test.mjs",
@@ -299,17 +319,17 @@
     {
       "path": "styles/cinematic-spatial.md",
       "bytes": 1459,
-      "sha256": "3214865f56756d8159435498e26fd1286bb68de6a7c74efb3ecc9c7a932137f8"
+      "sha256": "f909119da4ec9b811f672bc369315c97a49d6ff4a3f1941341610b97f63f71df"
     },
     {
       "path": "styles/index.json",
-      "bytes": 352,
-      "sha256": "f8b1077e6bcdc5d8fc4117a3cb7e92e555e9c9b054b31e549638a4d933b08a8a"
+      "bytes": 437,
+      "sha256": "cffb15f001d5d67333a515aa4e5bb632b18c80910661ee4c247a90b5280766c9"
     },
     {
       "path": "validation-report.json",
-      "bytes": 3929,
-      "sha256": "c48638a23e9179e1b34ff29752b2b778ba6767eff479d802bf356eb3831935fc"
+      "bytes": 984,
+      "sha256": "295fd52d001f5ef84851abd648df1cde470129dd18f890649f33b872325b0301"
     }
   ],
   "excludes": [

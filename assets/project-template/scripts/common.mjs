@@ -1,3 +1,4 @@
+import {referencedFiles} from './assets.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -9,7 +10,11 @@ export const arg=(name,def=null)=>{const i=process.argv.indexOf('--'+name);retur
 export const json=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 export const write=(p,v)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,JSON.stringify(v,null,2)+'\n')};
 export const hash=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
-export function sourceHash(){const result=[];const walk=dir=>{for(const e of fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){const file=path.join(dir,e.name);if(e.isDirectory())walk(file);else result.push([file.replaceAll('\\','/'),hash(file)])}};for(const dir of ['src','shared','public'])walk(dir);for(const file of ['package-lock.json','remotion.config.ts'])result.push([file,hash(file)]);return createHash('sha256').update(JSON.stringify(result)).digest('hex')}
+export function sourceHash(){const result=[];const walk=dir=>{for(const e of fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))){const file=path.join(dir,e.name);if(e.isDirectory())walk(file);else result.push([file.replaceAll('\\','/'),hash(file)])}};for(const dir of ['src','shared'])walk(dir);
+ const config=project();
+ if(config.assets) for(const file of referencedFiles(config)) result.push([file,hash(publicPath(file))]);
+ else walk('public');
+ for(const file of ['package-lock.json','remotion.config.ts'])result.push([file,hash(file)]);return createHash('sha256').update(JSON.stringify(result)).digest('hex')}
 export function copyTree(src,dest){if(fs.statSync(src).isDirectory()){fs.mkdirSync(dest,{recursive:true});for(const entry of fs.readdirSync(src,{withFileTypes:true})){if(entry.name==='__pycache__'||entry.name.endsWith('.pyc'))continue;if(entry.isSymbolicLink())throw Error('Delivery cannot include symlinks');copyTree(path.join(src,entry.name),path.join(dest,entry.name))}}else{fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(src,dest)}}
 export function publicPath(p){if(typeof p!=='string'||!p||path.isAbsolute(p))throw Error(`Expected a public-relative asset: ${p}`);const out=path.resolve(root,'public',p);const rel=path.relative(path.resolve(root,'public'),out);if(rel.startsWith('..')||path.isAbsolute(rel))throw Error('Asset escapes public directory');return out}
 export function run(exe,args,opts={}){const r=spawnSync(exe,args,{encoding:'utf8',stdio:'pipe',...opts});if(r.error||r.status!==0)throw Error(`${exe}: ${r.error?.message||r.stderr||r.stdout||'exit '+r.status}`);return r.stdout}
@@ -24,7 +29,8 @@ export function browser(){if(process.env.BROWSER_EXECUTABLE){if(!fs.existsSync(p
 }
 export const project=()=>normalize(json('project-contract.json'));
 export function episodes(p){const id=arg('episode');const result=p.episodes.filter(e=>!id||e.id===id);if(!result.length)throw Error(`Unknown episode ${id}`);return result}
-export function assetErrors(p){const out=[];const test=(file,label)=>{try{if(!fs.existsSync(publicPath(file)))out.push(`${label}: missing ${file}`)}catch(e){out.push(e.message)}};
+export function assetErrors(p){const out=[];const test=(file,label)=>{try{if(!fs.existsSync(publicPath(file))||!fs.statSync(publicPath(file)).isFile())out.push(`${label}: missing ${file}`)}catch(e){out.push(e.message)}};
+ if(p.assets) for(const file of referencedFiles(p)) if(!file.startsWith('generated/')) test(file,'referenced asset');
  if(p.fontFile)test(p.fontFile,'font');
  for(const e of p.episodes){if(e.audio.required!==false){if(!e.audio.file)out.push(`${e.id}: choose audio.file in public (or explicitly audio.required=false)`);else test(e.audio.file,e.id)}for(const ev of e.events)if(ev.sound?.file)test(ev.sound.file,ev.id);
  for(const s of e.scenes)if(s.kind==='blender'){if(s.media.type==='video')test(s.media.file,s.id);else for(let k=s.media.sourceStartFrame;k<s.media.sourceStartFrame+Math.round((s.end-s.start)*p.video.fps);k++)test(s.media.pattern.replace('{frame}',String(k).padStart(s.media.padding??6,'0')),s.id);}}

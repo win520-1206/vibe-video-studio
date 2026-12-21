@@ -2,7 +2,7 @@
 
 ## 素材选择
 
-本次用户提供或指定的曲目优先；未换曲则沿用已选曲，再使用assets/defaults.json登记的默认资源。默认音乐与cinematic-spatial美术偏好独立选择。
+本次用户提供或指定的曲目优先；未换曲则沿用已选曲，再使用assets/defaults.json登记的默认资源。音乐独立于自主美术设计。
 
 本机默认资产assets/music/default-reference.mp3是用户指定下载版的逐字节副本，没有从视频抽取或音源分离。时长与来源状态见assets/music/analysis-summary.json。下载版不自动等于无人声伴奏，未分离的参考混音不能称纯BGM。公开包不附私人音轨。
 

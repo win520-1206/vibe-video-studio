@@ -1,3 +1,4 @@
+import {referencedFiles} from './assets.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
@@ -36,7 +37,17 @@ async function main(){const p=project();fs.mkdirSync('qa',{recursive:true});
  if(mode==='package'){
   const report=json('qa/report.json');if(!report.passed||report.contractHash!==hash('project-contract.json')||report.episodes.length!==p.episodes.length)throw Error('Run full check on all episodes before packaging');for(const e of p.episodes){const rec=json(`renders/${e.id}.mp4.render.json`);if(rec.sourceHash!==sourceHash()||rec.videoHash!==hash(`renders/${e.id}.mp4`))throw Error('Final video/source changed after check')}
   const destination=path.resolve('deliveries',new Date().toISOString().replace(/[:.]/g,'-'));fs.mkdirSync(destination,{recursive:true});
-  for(const name of ['src','shared','scripts','tools','blender','public','docs','project-contract.json','script-manifest.json','creative-plan.json','music-direction-draft.json','package.json','package-lock.json','tsconfig.json','remotion.config.ts','README.md','qa','renders','requirements.txt','tests']){if(fs.existsSync(name))copyTree(name,path.join(destination,name))}
+  if(p.assets){
+    for(const file of referencedFiles(p)) copyTree(publicPath(file),path.join(destination,'public',file));
+    for(const episode of p.episodes) for(const ext of ['.mp4','.mp4.render.json']) {
+      const name='renders/'+episode.id+ext;
+      copyTree(name,path.join(destination,name));
+    }
+    for(const name of ['report.json','layout.json','music-report.json','creative-plan.md',...p.episodes.map(e=>e.id+'-media.json')]){
+      if(fs.existsSync('qa/'+name)) copyTree('qa/'+name,path.join(destination,'qa',name));
+    }
+  }
+  for(const name of ['src','shared','scripts','tools','blender','public','docs','project-contract.json','script-manifest.json','creative-plan.json','music-direction-draft.json','package.json','package-lock.json','tsconfig.json','remotion.config.ts','README.md','qa','renders','requirements.txt','tests']){if(p.assets&&['public','qa','renders'].includes(name))continue;if(fs.existsSync(name))copyTree(name,path.join(destination,name))}
   for(const e of p.episodes){const stamp=t=>{const ms=Math.round(t*1000);return `${String(Math.floor(ms/3600000)).padStart(2,'0')}:${String(Math.floor(ms/60000)%60).padStart(2,'0')}:${String(Math.floor(ms/1000)%60).padStart(2,'0')},${String(ms%1000).padStart(3,'0')}`};const text=e.scenes.flatMap(s=>s.captions||[]).map((q,i)=>`${i+1}\n${stamp(q.start)} --> ${stamp(q.end)}\n${q.text}\n`).join('\n');fs.writeFileSync(path.join(destination,e.id+'.srt'),text)}
   write(path.join(destination,'DELIVERY.json'),{technicalPassed:true,manualReview:report.manualReview,notice:'Contains this project media; public Skill archives use a separate allowlist.'});console.log(destination);return;
  }throw Error('Unknown command '+mode);

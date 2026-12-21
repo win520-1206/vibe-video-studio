@@ -1,3 +1,4 @@
+import {checkMedia} from './assets.mjs';
 import {inspectMusic} from '../shared/music.mjs';
 import fs from 'node:fs';
 import {assetErrors,json,publicPath,hash,tool,run} from './common.mjs';
@@ -11,6 +12,7 @@ export function inspectBlenderSources(p){const errors=[];for(const e of p.episod
  }catch(err){errors.push(`${s.id}: ${err.message}`)}}return errors}
 export function inspectProject(p,{generated=true}={}){
  const errors=assetErrors(p),warnings=[];
+ errors.push(...checkMedia(p,file=>JSON.parse(run(tool('ffprobe'),['-v','error','-count_frames','-show_streams','-of','json',publicPath(file)])).streams.find(s=>s.codec_type==='video')));
  const expected=json('script-manifest.json');
  for(const e of p.episodes){
   const actual=e.scenes.flatMap(s=>s.captions||[]),wanted=expected[e.id];

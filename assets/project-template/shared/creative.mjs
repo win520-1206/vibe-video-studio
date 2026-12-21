@@ -6,7 +6,7 @@ const key=(episode,scene)=>JSON.stringify([episode,scene]);
 const requiredEvents=s=>[...new Set([...(s.eventIds??[]),...(s.captions??[]).map(c=>c.eventId),...(s.textCues??[]).map(c=>c.eventId),...(s.annotations??[]).map(c=>c.eventId)].filter(Boolean))];
 export function draftCreative(raw){
  if(!Array.isArray(raw.episodes)||!raw.episodes.length||raw.episodes.some(e=>!e.id||!Array.isArray(e.scenes)||!e.scenes.length||e.scenes.some(s=>!s.id)))throw Error('Fill episode and scene IDs before running plan:shots; visual renderers may remain unimplemented');
- return {schemaVersion:1,project:Object.fromEntries(narrativeFields.map(k=>[k,''])),shots:raw.episodes.flatMap(e=>e.scenes.map(s=>({episodeId:e.id,sceneId:s.id,captionIds:(s.captions??[]).map(c=>c.id),eventIds:requiredEvents(s),action:s.action??'',viewerBefore:'',viewerAfter:s.understanding??'',emotionalBeat:'',transition:''})))};
+ return {schemaVersion:1,project:Object.fromEntries(narrativeFields.map(k=>[k,''])),shots:raw.episodes.flatMap(e=>e.scenes.map(s=>({episodeId:e.id,sceneId:s.id,captionIds:(s.captions??[]).map(c=>c.id),eventIds:requiredEvents(s),action:s.action??'',viewerBefore:'',viewerAfter:s.understanding??'',emotionalBeat:'',transition:'',composition:'',motionDesign:'',assetStrategy:'',polishReason:''})))};
 }
 export function inspectCreative(plan,raw,manifest){
  const errors=[],warnings=[],add=(ok,msg)=>{if(!ok)errors.push(msg)};
@@ -26,6 +26,11 @@ export function inspectCreative(plan,raw,manifest){
   add(!seen.has(id),`${label}: duplicate creative shot`);seen.add(id);
   const source=scenes.get(id);if(!source){errors.push(`${label}: unknown scene reference`);continue}
   const {e,s}=source;
+  if(raw.style?.styleId==='auto'){
+    for(const field of ['composition','motionDesign','assetStrategy','polishReason']){
+      add(text(shot[field]),label+'.'+field+': record the directing decision');
+    }
+  }
   for(const f of shotFields)add(text(shot[f]),`${label}.${f}: required`);
   for(const [field,expected] of [['captionIds',(s.captions??[]).map(c=>c.id)],['eventIds',requiredEvents(s)]]){
    const list=shot[field];add(Array.isArray(list),`${label}.${field}: must be an array`);if(!Array.isArray(list))continue;
@@ -51,6 +56,7 @@ export function creativeMarkdown(plan,raw){
  const lines=['# 创作表：知识、动画与情绪','', '阅读版；时间、原稿与事件以 project-contract.json 和 script-manifest.json 为准。',''];
  for(const f of narrativeFields)lines.push(`- **${f}**：${plan.project?.[f]||'待填写'}`);
  for(const shot of plan.shots??[]){const e=raw.episodes?.find(e=>e.id===shot.episodeId),s=e?.scenes?.find(s=>s.id===shot.sceneId);lines.push('',`## ${shot.episodeId}/${shot.sceneId}`,`配置时间：${s?.start??'?'}–${s?.end??'?'} 秒（只读引用）`);
+  for(const f of ['composition','motionDesign','assetStrategy','polishReason'])if(shot[f])lines.push('- **'+f+'** '+shot[f]);
   for(const f of shotFields)lines.push(`- **${f}**：${shot[f]||'待填写'}`);
   lines.push(`- **captionIds**：${(shot.captionIds??[]).join(', ')}`,`- **eventIds**：${(shot.eventIds??[]).join(', ')}`);
  }
